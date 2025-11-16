@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Form{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #eef1f4; font-family: "Segoe UI", sans-serif; color: #2c2c2c; }
+        .navbar { background: #1b1f23 !important; padding: 0.8rem 0; }
+        .navbar-brand { font-weight: 600; letter-spacing: .5px; }
+        .card { border-radius: 15px; border: none; background: white; padding: 1.5rem; box-shadow: 0 10px 20px rgba(0,0,0,0.08), 0 3px 6px rgba(0,0,0,0.05); }
+        footer { margin-top: 3rem; color: #7b7b7b; font-size: .9rem; }
+        .container-wide { max-width: 900px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">Form</a>
+        <a class="navbar-brand" href="/estadisticas/">Statistics</a>
+        {% if request.user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="POST" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-link navbar-brand" style="display:inline; padding:0; margin:0;">
+                    Logout
+                </button>
+            </form>
+        {% else %}
+            <a class="navbar-brand" href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="container container-wide">
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    Conteiner: {{ container_id }} | IP EC2: {{ ec2_private_ip }}
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

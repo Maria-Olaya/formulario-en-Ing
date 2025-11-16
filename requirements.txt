@@ -1,0 +1,18 @@
+# Django framework
+Django==5.2.8
+
+# MySQL connector
+mysqlclient>=2.1.1
+
+# Gráficas
+matplotlib>=3.8.0
+
+# PDFs
+reportlab>=4.1.0
+Pillow>=10.0.0
+
+# Variables de entorno
+python-dotenv>=1.0.0
+
+# Servidor WSGI para producción en Docker
+gunicorn>=22.0.0

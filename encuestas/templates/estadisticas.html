@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Statistics{% endblock %}
+
+{% block content %}
+<h2>General Statistics</h2>
+<p><strong>Total records:</strong> {{ total }}</p>
+<p><strong>Average age:</strong> {{ edad_prom }} years ({{ edad_min }} - {{ edad_max }})</p>
+
+<h3>Distribution by gender</h3>
+<ul>
+  {% for g, v in by_genero.items %}
+    <li>{{ g }}: {{ v }} ({{ by_genero_percent.g }}%)</li>
+  {% endfor %}
+</ul>
+
+<h3>Records by district</h3>
+<ul>
+  {% for k, v in by_comuna.items %}
+    <li>District {{ k }}: {{ v }} ({{ by_comuna_percent.k }}%)</li>
+  {% endfor %}
+</ul>
+
+<h3>Details by district and degree program</h3>
+<ul>
+  {% for comuna, data in by_comuna_carr.items %}
+    <li><strong>District {{ comuna }}</strong>
+      <ul>
+        {% for code, cnt in data.items %}
+          <li>{{ code }}: {{ cnt }}</li>
+        {% endfor %}
+      </ul>
+    </li>
+  {% endfor %}
+</ul>
+
+<img src="data:image/png;base64,{{ grafica }}" class="img-fluid mt-4" alt="Statistical charts">
+
+<form action="/enviar-email/" method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="email_destino" class="form-label">Recipient email:</label>
+    <input type="email" class="form-control" id="email_destino" name="email_destino" required>
+  </div>
+  <button class="btn btn-dark mt-3" type="submit">Send statistics by email</button>
+</form>
+
+{% endblock %}
